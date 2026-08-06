@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hossain Tea | Premium Tea Supply</title>
-    <link rel="icon" type="image/webp" href="img/logo.webp">
+    <link rel="icon" type="image/png" href="img/favicon.png">
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -65,7 +65,6 @@
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            cursor: pointer;
         }
 
         .tea-card:hover { 
@@ -73,9 +72,17 @@
             box-shadow: 0 30px 60px rgba(27, 67, 50, 0.12) !important; 
         }
 
-        .img-container { height: 280px; overflow: hidden; position: relative; }
+        .img-container { height: 280px; overflow: hidden; position: relative; cursor: pointer; }
         .tea-card img { transition: transform 0.8s; object-fit: cover; }
         .tea-card:hover img { transform: scale(1.1); }
+
+        .product-title {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .product-title:hover {
+            color: var(--tea-green);
+        }
 
         .price-tag { font-size: 1.4rem; color: var(--tea-green); font-weight: 700; }
 
@@ -180,10 +187,11 @@
 <script>
     AOS.init({ duration: 1000, once: true });
 
+    // ৫০০ গ্রামের দাম অনুযায়ী আপডেট করা প্রোডাক্ট লিস্ট
     const products = [
-        { id: 1, cat: 'Black', name: 'Special Clone Tea', price: 120, qty: '250g', img: 'img/ckpzxx37egcgt6w86pfq.webp' },
-        { id: 2, cat: 'Black', name: 'Premium Bop Clone Tea', price: 150, qty: '250g', img: 'img/okxj1yw2zuo4ubd9fawf.webp' },
-        { id: 3, cat: 'Black', name: 'Premium Of Clone Tea', price: 200, qty: '250g', img: 'img/besfkelxfjgcqm87vsxc.webp' },
+        { id: 1, cat: 'Black', name: 'Special Clone Tea', price: 240, qty: '500g', img: 'img/ckpzxx37egcgt6w86pfq.webp' },
+        { id: 2, cat: 'Black', name: 'Premium Bop Clone Tea', price: 300, qty: '500g', img: 'img/okxj1yw2zuo4ubd9fawf.webp' },
+        { id: 3, cat: 'Black', name: 'Premium Of Clone Tea', price: 400, qty: '500g', img: 'img/besfkelxfjgcqm87vsxc.webp' },
         { id: 4, cat: 'Green', name: 'Zen Jasmine', price: 150, qty: '100g', img: 'img/fcbv8jl0evpbw8tfadin.webp' },
         { id: 5, cat: 'Green', name: 'Himalayan Pure', price: 250, qty: '100g', img: 'img/rdts5xshxwfahdgvm6mb.webp' },
         { id: 6, cat: 'Green', name: 'Jade Cloud', price: 300, qty: '100g', img: 'img/of1v2nxrqncddgqwtdbl.webp' }         
@@ -200,7 +208,7 @@
                             <img src="${p.img}" class="card-img-top h-100 w-100" alt="${p.name}">
                         </div>
                         <div class="card-body p-4">
-                            <h4 class="fw-bold mb-1">${p.name}</h4>
+                            <h4 class="fw-bold mb-1 product-title" onclick="goToDetails(${p.id})">${p.name}</h4>
                             <p class="text-muted small mb-3">${p.qty} Heritage Pack</p>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="price-tag">৳${p.price}</span>
@@ -217,7 +225,7 @@
     function addToCart(id) {
         let cart = JSON.parse(localStorage.getItem('teaCart')) || [];
         const product = products.find(x => x.id === id);
-        const weight = product.cat === 'Green' ? '100g' : '250g';
+        const weight = product.cat === 'Green' ? '100g' : '500g';
         const cartId = product.id + '-' + weight;
 
         const existing = cart.find(item => item.cartId === cartId);
@@ -239,9 +247,7 @@
     }
 
     function goToDetails(id) {
-        const p = products.find(x => x.id === id);
-        localStorage.setItem('selectedProduct', JSON.stringify(p));
-        window.location.href = 'product.html';
+        window.location.href = `product.html?id=${id}`;
     }
 </script>
 </body>
